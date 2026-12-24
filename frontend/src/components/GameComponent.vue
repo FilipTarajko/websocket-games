@@ -2,8 +2,10 @@
 import { computed, onMounted, ref } from 'vue'
 import { Button } from '@/components/ui/button'
 import { useSocketStore } from '@/stores/socketStore'
+import { useRoomsStore } from '@/stores/roomsStore'
 
 const socketStore = useSocketStore()
+const roomsStore = useRoomsStore()
 
 const isMouseDown = ref(false)
 const selectedColor = ref('#ffffff')
@@ -165,7 +167,14 @@ onMounted(() => {
           </div>
         </div>
       </div>
-      <div v-else class="text-center mt-6 text-2xl">no game selected</div>
+      <div v-else class="text-center m-6 text-2xl">
+        <span v-if="roomsStore.currentRoom.id === 1">
+          You are in the lobby. In order to play games, please create or enter another room.
+        </span>
+        <span v-else>
+          No game started yet - waiting for {{roomsStore.currentRoom.ownerName}} to pick one.
+        </span>
+      </div>
     </div>
   </div>
 </template>
