@@ -7,6 +7,12 @@ const prisma = new PrismaClient();
 
 const router = Router();
 
+const tokenCookieOptions = {
+  secure: true,
+  sameSite: "none" as const,
+  partitioned: true
+};
+
 router.get("/cookies/", async (req: any, res) => {
   res.setHeader('Content-Type', 'application/json');
   res.json(req.cookies);
@@ -24,10 +30,7 @@ router.get("/me/", checkAuth, async (req: any, res) => {
 });
 
 router.post("/logout/", (req, res) => {
-  res.clearCookie("token", {
-    secure: true,
-    sameSite: "none"
-  });
+  res.clearCookie("token", tokenCookieOptions);
   res.json("Your cookie has been removed!");
 });
 
@@ -60,10 +63,9 @@ router.post("/login/", async (req, res) => {
         return;
       }
       res.cookie("token", token, {
+        ...tokenCookieOptions,
         maxAge: 1000 * 60 * 60 * 24, // 1 day
         httpOnly: process.env.NODE_ENV !== "development",
-        secure: true,
-        sameSite: "none"
       });
       res.json("You were given a cookie!");
     });
