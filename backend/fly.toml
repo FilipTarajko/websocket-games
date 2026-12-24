@@ -4,7 +4,7 @@
 #
 
 app = 'websocket-games-backend'
-primary_region = 'waw'
+primary_region = 'arn'
 
 [build]
 
