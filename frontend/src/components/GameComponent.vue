@@ -171,6 +171,12 @@ onMounted(() => {
         <span v-if="roomsStore.currentRoom.id === 1">
           You are in the lobby. In order to play games, please create or enter another room.
         </span>
+        <span v-else-if="!roomsStore.currentRoom.ownerName">
+          No game started yet.
+        </span>
+        <span v-else-if="roomsStore.currentRoom.ownerName === socketStore.yourUsername">
+          No game started yet - pick one to start playing.
+        </span>
         <span v-else>
           No game started yet - waiting for {{roomsStore.currentRoom.ownerName}} to pick one.
         </span>
